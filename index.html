@@ -267,6 +267,7 @@
         <a href="#cfd">Computational Fluid Dynamics</a>
         <a href="#research-notes">Research Notes</a>
         <a href="#literature-notes">Literature Notes</a>
+        <a href="#research-projects">Research Projects</a>
         <a href="#license">License</a>
       </nav>
     </div>
@@ -296,6 +297,11 @@
       <h3 id="literature-notes">Literature and Reading Notes</h3>
 
       <div id="literature-grid" class="grid"></div>
+    </section>
+
+    <section id="research-projects">
+      <h2>Research Projects</h2>
+      <div id="projects-grid" class="grid"></div>
     </section>
 
     <section id="license">
@@ -397,7 +403,7 @@
         category: "research",
         title: "A Weighted Integral Method for Steady State Stokes and Navier-Stokes Equations",
         filename: "A Weighted Integral Method for Steady State Stokes and Navier-Stokes Equations.pdf",
-        description: "A numerical method to solve the steady state stream functio-vorticity formulation with an auxiliary function. ",
+        description: "A numerical method for the steady-state streamfunction-vorticity formulation using an auxiliary function.",
         tags:["Steady state Navier-Stokes equation", "Numerical method"]
       },
 
@@ -448,6 +454,21 @@
       }
     ];
 
+    const projects = [
+      {
+        title: "Modélisation des écoulements plans, irrotationnels et stationnaires de fluide parfait incompressible",
+        filename: "Aérodynamique__V2_1.pdf",
+        description: "A group aerodynamics project on steady, two-dimensional potential flow of an incompressible inviscid fluid.",
+        tags: ["Master 1 project", "Aerodynamics", "Potential flow"]
+      },
+      {
+        title: "Solutions stationnaires à nombre de Reynolds arbitraires",
+        filename: "LIN_Ruoqian_Master_2_Parcours_MMF_Rapport_de_stage_le18.08.2026.pdf",
+        description: "Master 2 internship report on steady flow solutions at arbitrary Reynolds numbers, carried out at Institut Jean Le Rond d’Alembert.",
+        tags: ["Master 2 internship", "Steady flows"]
+      }
+    ];
+
     function escapeHTML(text) {
       return text
         .replaceAll("&", "&amp;")
@@ -458,6 +479,10 @@
     }
 
     function createCard(note) {
+      return renderCard(note, "h4");
+    }
+
+    function renderCard(note, heading) {
       const pdfPath = encodeURI(`${folder}/${note.filename}`);
 
       const tags = note.tags
@@ -466,7 +491,7 @@
 
       return `
         <article class="card">
-          <h4>${escapeHTML(note.title)}</h4>
+          <${heading}>${escapeHTML(note.title)}</${heading}>
 
           <p>${escapeHTML(note.description)}</p>
 
@@ -501,6 +526,10 @@
     literatureGrid.innerHTML = notes
       .filter(note => note.category === "literature")
       .map(createCard)
+      .join("");
+
+    document.getElementById("projects-grid").innerHTML = projects
+      .map(project => renderCard(project, "h3"))
       .join("");
   </script>
 
