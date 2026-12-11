@@ -118,6 +118,24 @@
       font-size: 1.05rem;
     }
 
+    .changelog {
+      margin: 0 0 2rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .changelog summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .changelog p,
+    .changelog ul {
+      margin: 0.65rem 0 0;
+    }
+
     .notice {
       margin-top: 1rem;
       padding: 0.85rem 1rem;
@@ -274,6 +292,20 @@
   </header>
 
   <main class="container">
+
+    <details class="changelog">
+      <summary>What’s New</summary>
+      <p class="small">No updates recorded yet.</p>
+      <!-- Replace the paragraph with a list when you have an update.
+      Add newer entries at the top. Each entry can follow this format:
+      <ul>
+        <li><time datetime="YYYY-MM-DD">YYYY-MM-DD</time> — Updated
+          <a href="Computational-Fluid-Dynamics/filename.pdf">Note title</a>.
+          Briefly describe what changed.
+        </li>
+      </ul>
+      -->
+    </details>
 
     <section id="cfd">
       <h2>Computational Fluid Dynamics</h2>
